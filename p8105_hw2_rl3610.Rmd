@@ -1,0 +1,31 @@
+---
+title: "Homework 2"
+author: "Ruohan Lyu"
+date: "2025-09-28"
+output: github_document
+---
+
+# Problem 1
+```{r}
+library(tidyverse)
+library(readr)
+```
+
+```{r}
+pols_data <- read_csv("data/pols-month.csv") |> #read data
+  separate(mon, into = c("year", "month", "day"), convert = TRUE) |> #break up the variable mon
+  mutate(
+    #replace month number with month name
+    month = month.name[as.numeric(month)], 
+    #create a president variable
+    president = case_when(
+      prez_gop == 1 ~ "gop",
+      prez_dem == 1 ~ "dem",
+      TRUE ~ NA_character_
+    ) 
+  ) |>
+  select(-prez_gop, -prez_dem, -day) #remove some variables
+```
+
+
+

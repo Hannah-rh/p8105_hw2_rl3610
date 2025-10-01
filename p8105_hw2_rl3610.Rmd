@@ -1,6 +1,6 @@
 ---
 title: "Homework 2"
-author: "Ruohan Lyu"
+author: "Ruohan Lyu"  
 date: "2025-09-28"
 output: github_document
 ---
@@ -12,7 +12,8 @@ library(readr)
 ```
 
 ```{r}
-pols_data <- read_csv("data/pols-month.csv") |> #read data
+pols_df = 
+  read_csv("data/pols-month.csv") |> #read data
   separate(mon, into = c("year", "month", "day"), convert = TRUE) |> #break up the variable mon
   mutate(
     #replace month number with month name
@@ -27,5 +28,38 @@ pols_data <- read_csv("data/pols-month.csv") |> #read data
   select(-prez_gop, -prez_dem, -day) #remove some variables
 ```
 
+```{r}
+pols_df |>
+  head(10) |>
+  knitr::kable()
+```
+
+```{r}
+snp_df = 
+  read_csv("data/snp.csv") |> 
+  separate(date, into = c("month", "day", "year"), convert = TRUE) |> 
+  mutate(
+    year = ifelse(
+      year <= 15, 
+      2000 + year,
+      1900 + year
+    ),
+    month = ifelse(
+      month > 2000,
+      month - 2000,
+      month
+    ),
+    month_num = month,
+    month = month.name[month],
+  ) |> 
+  arrange(year, month_num) |>
+  select(year, month, everything(), -day, -month_num)
+```
+
+```{r}
+snp_df |>
+  head(10) |>
+  knitr::kable()
+```
 
 

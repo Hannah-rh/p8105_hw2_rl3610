@@ -64,4 +64,12 @@ unemploy_df =
   ) |>
   rename(year = Year)
 ```
+```{r}
+merge_df = 
+  left_join(pols_df, snp_df, by = c("year", "month")) |> 
+  left_join(unemploy_df, by = c("year", "month"))
+  print(merge_df, n = 10)
+```
+
+
 

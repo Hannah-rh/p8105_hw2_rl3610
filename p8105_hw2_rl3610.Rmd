@@ -9,6 +9,7 @@ output: github_document
 ```{r}
 library(tidyverse)
 library(readr)
+library(dplyr)
 ```
 
 ```{r}
@@ -26,12 +27,6 @@ pols_df =
     ) 
   ) |>
   select(-prez_gop, -prez_dem, -day) #remove some variables
-```
-
-```{r}
-pols_df |>
-  head(10) |>
-  knitr::kable()
 ```
 
 ```{r}
@@ -57,9 +52,16 @@ snp_df =
 ```
 
 ```{r}
-snp_df |>
-  head(10) |>
-  knitr::kable()
+unemploy_df = 
+  read_csv("data/unemployment.csv") |>
+  pivot_longer(
+    cols = Jan:Dec,
+    names_to = "month",
+    values_to = "unemployement_rate"
+  ) |>
+  mutate(
+    month = month.name[match(month, month.abb)]
+  ) |>
+  rename(year = Year)
 ```
-
 

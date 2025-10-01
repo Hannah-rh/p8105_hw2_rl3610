@@ -71,5 +71,7 @@ merge_df =
   print(merge_df, n = 10)
 ```
 
+First, pols-month.csv dataset contains 822 observations of 9 variables related to the number of national politicians who are democratic or republican at any given time. Second, snp.csv dataset shows the stock market performance each month through the S&P 500 index closing prices. Third, unemployment.csv dataset contains the monthly unemployment rate in the US.
 
+The resulting dataset combines the US politics, the stock market, and unemployment situation into one big table, showing data from 1947 to 2015, with 822 monthly records and 11 columns of information, with the following key variables: year, month, presidency, stock market prices and unemployment rate.
 

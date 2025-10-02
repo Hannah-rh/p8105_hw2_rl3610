@@ -75,3 +75,48 @@ First, pols-month.csv dataset contains 822 observations of 9 variables related t
 
 The resulting dataset combines the US politics, the stock market, and unemployment situation into one big table, showing data from 1947 to 2015, with 822 monthly records and 11 columns of information, with the following key variables: year, month, presidency, stock market prices and unemployment rate.
 
+# Problem 2
+```{r}
+library(readxl) 
+library(janitor)
+```
+
+### 1. Read and clean Mr. Trash Wheel data
+```{r}
+Mr_trash_wheel = 
+  read_excel("data/202509 Trash Wheel Collection Data.xlsx", sheet = "Mr. Trash Wheel", range = "A2:N709") |> 
+  clean_names() |> # use reasonable variable names
+  filter(!is.na(dumpster)) |> #omit rows that do not include dumpster-specific data
+  mutate(sports_balls = as.integer(round(sports_balls)), #round the number of sports balls
+         trash_wheel = "Mr. Trash Wheel",
+         year = as.character(year))
+```
+
+### 2. Read and clean Professor Trash Wheel data 
+```{r}
+professor_trash_wheel =
+  read_excel("data/202509 Trash Wheel Collection Data.xlsx", sheet = "Professor Trash Wheel", range = "A2:M134") |>
+  clean_names() |>
+  filter(!is.na(dumpster)) |>
+  mutate(trash_wheel = "Professor Trash Wheel", year = as.character(year))
+```
+
+### 3. Read and clean Gwynnda Trash Wheel data
+```{r}
+gwynnda_trash_wheel =
+  read_excel("data/202509 Trash Wheel Collection Data.xlsx", sheet = "Gwynns Falls Trash Wheel", range = "A2:L348") |> 
+  clean_names() |>
+  filter(!is.na(dumpster)) |>
+  mutate(trash_wheel = "Gwynnda Trash Wheel", year = as.character(year))
+```
+
+### 4. Combine three datasets
+```{r}
+trash_wheel =
+  bind_rows(Mr_trash_wheel, professor_trash_wheel, gwynnda_trash_wheel)
+print(trash_wheel, n = 10)
+```
+
+
+
+

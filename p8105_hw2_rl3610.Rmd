@@ -121,6 +121,7 @@ The final dataset combines data from three trash wheels: Mr. Trash Wheel, Profes
 
 From the data, the total weight of trash collected by Professor Trash Wheel is `r sum(professor_trash_wheel$weight_tons, na.rm = TRUE)` tons, and the total number of cigarette butts collected by Gwynnda in June of 2022 is `r sum(gwynnda_trash_wheel$cigarette_butts[gwynnda_trash_wheel$year == 2022 & gwynnda_trash_wheel$month == "June"], na.rm = TRUE)`.
 
+# Problem 3
 
 
 

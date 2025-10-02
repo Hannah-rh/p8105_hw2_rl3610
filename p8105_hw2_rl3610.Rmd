@@ -88,7 +88,7 @@ Mr_trash_wheel =
   clean_names() |> # use reasonable variable names
   filter(!is.na(dumpster)) |> #omit rows that do not include dumpster-specific data
   mutate(sports_balls = as.integer(round(sports_balls)), #round the number of sports balls
-         trash_wheel = "Mr. Trash Wheel",
+         wheel = "Mr. Trash Wheel",
          year = as.character(year))
 ```
 
@@ -98,7 +98,7 @@ professor_trash_wheel =
   read_excel("data/202509 Trash Wheel Collection Data.xlsx", sheet = "Professor Trash Wheel", range = "A2:M134") |>
   clean_names() |>
   filter(!is.na(dumpster)) |>
-  mutate(trash_wheel = "Professor Trash Wheel", year = as.character(year))
+  mutate(wheel = "Professor Trash Wheel", year = as.character(year))
 ```
 
 ### 3. Read and clean Gwynnda Trash Wheel data
@@ -107,7 +107,7 @@ gwynnda_trash_wheel =
   read_excel("data/202509 Trash Wheel Collection Data.xlsx", sheet = "Gwynns Falls Trash Wheel", range = "A2:L348") |> 
   clean_names() |>
   filter(!is.na(dumpster)) |>
-  mutate(trash_wheel = "Gwynnda Trash Wheel", year = as.character(year))
+  mutate(wheel = "Gwynnda Trash Wheel", year = as.character(year))
 ```
 
 ### 4. Combine three datasets
@@ -116,6 +116,10 @@ trash_wheel =
   bind_rows(Mr_trash_wheel, professor_trash_wheel, gwynnda_trash_wheel)
 print(trash_wheel, n = 10)
 ```
+
+The final dataset combines data from three trash wheels: Mr. Trash Wheel, Professor Trash Wheel, and Gwynnda Trash Wheel. It contains `r nrow(trash_wheel)` observations with `r ncol(trash_wheel)` variables. Key variables include which device collected the trash `wheel`, when it was collected `date`, the weight of trash `weight_tons`, and specific items like `plastic_bottles`, `polystyrene`, `cigarette butts` and so on. This data helps track the trash in the Inner Harbor of Baltimore from `r min(trash_wheel$year)` to `r max(trash_wheel$year)`.  
+
+From the data, the total weight of trash collected by Professor Trash Wheel is `r sum(professor_trash_wheel$weight_tons, na.rm = TRUE)` tons, and the total number of cigarette butts collected by Gwynnda in June of 2022 is `r sum(gwynnda_trash_wheel$cigarette_butts[gwynnda_trash_wheel$year == 2022 & gwynnda_trash_wheel$month == "June"], na.rm = TRUE)`.
 
 
 

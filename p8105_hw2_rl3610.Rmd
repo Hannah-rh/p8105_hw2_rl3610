@@ -164,3 +164,20 @@ The final dataset shows rental prices in different regions of New York City from
 
 There are `r nrow(missing_zips)` ZIP codes that appear in the ZIP code dataset but not in the Zillow Rental Price dataset. These ZIP codes might be missing because they don't have enough rental information, or they might be business or industrial areas without apartments for rent.
 
+### 4. COVID-19 price changes
+```{r}
+price_change = 
+  final_data |> 
+  group_by(zip_code)  |> 
+  summarise(
+    price_max = max(rent_price, na.rm = TRUE),
+    price_min = min(rent_price, na.rm = TRUE),
+    price_range = price_max - price_min
+  ) |> 
+  arrange(desc(price_range)) |> 
+  slice_head(n = 10) |> 
+  left_join(select(zip_data, zip_code, neighborhood, county), by = "zip_code")
+print(price_change)
+```
+
+From the table, we can see that rents dropped the most in Manhattan during COVID-19. The biggest drop was `$3,001` in Lower Manhattan. Neighborhoods like Lower Manhattan, Greenwich Village, and Chelsea were hit hardest. It happened may because many people left crowded city areas during the pandemic. People were more willing to rent in surrounding areas or the countryside because there were fewer people and they could work from home.
